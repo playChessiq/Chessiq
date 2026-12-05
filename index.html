@@ -4,7 +4,7 @@
 <title>Chess Puzzle — Think Ahead. See Everything.</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <style>
 :root{--bg:#171717;--nav:#111;--card:#222;--card2:#292929;--bd:#353535;--tx:#f5f5f5;--mu:#a0a0a0;--ok:#75b84b;--bad:#e05252;--gold:#f4be32;--blue:#3996dc;--lt:#ebecd0;--dk:#739552;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f5f7;--nav:#fff;--card:#fff;--card2:#eef0f3;--bd:#dde0e6;--tx:#14161a;--mu:#5d6472;color-scheme:light}}
@@ -413,7 +413,7 @@ home=function(){
 draw();
 /* ===== Accounts (Supabase) ===== */
 /* Paste your Supabase Project URL and anon (publishable) key here. Never use the service_role key. */
-const SUPA_URL='',SUPA_KEY='';
+const SUPA_URL='https://crokewktqbsvduakyfli.supabase.co',SUPA_KEY='sb_publishable_NaGLOOmYWZIPgRc5q1XLrQ_34KK1yup';
 const ACC={on:!!(SUPA_URL&&SUPA_KEY&&window.supabase),db:null,user:null,prof:null,rows:null,rank:null,load:0,stale:1,t:null};
 const accName=()=>ACC.prof?ACC.prof.username:(ACC.user&&ACC.user.user_metadata&&ACC.user.user_metadata.username)||'Player';
 function accUI(){const a=$('#acct');if(!a)return;if(!ACC.on){a.innerHTML='';return}

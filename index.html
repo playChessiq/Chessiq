@@ -4,7 +4,7 @@
 <title>Chess Puzzle — Think Ahead. See Everything.</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
 :root{--bg:#171717;--nav:#111;--card:#222;--card2:#292929;--bd:#353535;--tx:#f5f5f5;--mu:#a0a0a0;--ok:#75b84b;--bad:#e05252;--gold:#f4be32;--blue:#3996dc;--lt:#ebecd0;--dk:#739552;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f5f7;--nav:#fff;--card:#fff;--card2:#eef0f3;--bd:#dde0e6;--tx:#14161a;--mu:#5d6472;color-scheme:light}}
@@ -74,7 +74,83 @@ const PZ=[
 {id:"CP-004",t:"Checkmate",r:850,fen:"k7/8/1K6/8/8/8/8/7R w - - 0 1"},
 {id:"CP-005",t:"Checkmate",r:900,fen:"7k/8/5K2/8/8/8/8/6Q1 w - - 0 1"},
 {id:"CP-006",t:"Checkmate",r:900,fen:"6k1/8/6K1/8/8/8/8/R7 w - - 0 1"},
-{id:"CP-007",t:"Forks",r:1000,fen:"r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1"}
+{id:"CP-007",t:"Forks",r:1000,fen:"r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1"},
+{id:"CP-008",t:"Checkmate",r:750,fen:"1R6/4R3/7k/6pp/7P/8/5K2/8 w - - 0 45"},
+{id:"CP-009",t:"Back-Rank Tactics",r:780,fen:"3k1b2/1Rp5/4Q3/3P2p1/7p/3PP3/7P/7K w - - 3 45"},
+{id:"CP-010",t:"Back-Rank Tactics",r:780,fen:"3k1b2/1Rp5/4Q3/3P2p1/3P4/4P2p/7P/7K w - - 0 46"},
+{id:"CP-011",t:"Checkmate",r:780,fen:"5Q2/7k/6r1/4N1p1/7p/2BB3P/5PPK/8 w - - 0 42"},
+{id:"CP-012",t:"Checkmate",r:780,fen:"7k/1p4pp/2p5/p5P1/2P2rQK/5q2/8/8 b - - 6 42"},
+{id:"CP-013",t:"Checkmate",r:790,fen:"8/1p6/4k3/p1p2p2/PPP2Pnp/5K2/7r/8 b - - 1 44"},
+{id:"CP-014",t:"Checkmate",r:790,fen:"1r3k2/R6p/2B2ppN/8/4P2P/Pp6/3K2P1/8 w - - 0 40"},
+{id:"CP-015",t:"Checkmate",r:790,fen:"8/1p1k4/1P3p2/3p4/7r/4Bpb1/1Pq5/R4K2 b - - 0 34"},
+{id:"CP-016",t:"Checkmate",r:790,fen:"8/1p1k4/1P3p2/3p4/7r/4Bpb1/1P2q3/R5K1 b - - 2 35"},
+{id:"CP-017",t:"Back-Rank Tactics",r:790,fen:"1k1r4/1p5p/1P6/2ppNp2/8/R5P1/5P2/Q5K1 w - - 0 42"},
+{id:"CP-018",t:"Back-Rank Tactics",r:790,fen:"1k1r4/1p5p/1P6/3pNp2/2p2P2/R5P1/8/Q5K1 w - - 0 43"},
+{id:"CP-019",t:"Checkmate",r:790,fen:"4Q3/p5p1/1p2R1p1/5k2/2p5/P5P1/1PP3K1/8 w - - 5 45"},
+{id:"CP-020",t:"Checkmate",r:790,fen:"4k2B/8/5p1p/1p1nq1p1/1N3PPP/8/7K/5q2 b - f3 0 45"},
+{id:"CP-021",t:"Back-Rank Tactics",r:800,fen:"6k1/1p5p/1p2b3/7p/5pPP/3n1P2/5r2/4rBK1 b - - 0 35"},
+{id:"CP-022",t:"Checkmate",r:810,fen:"4r1k1/8/p3b3/Pp1P3p/1P6/4BpNq/Q4P2/6K1 b - - 0 44"},
+{id:"CP-023",t:"Checkmate",r:810,fen:"4r1k1/5b2/p2P4/Pp5p/1P6/4BpNq/Q4P2/6K1 b - - 0 45"},
+{id:"CP-024",t:"Back-Rank Tactics",r:810,fen:"1Rq3k1/5bpp/8/3B4/1p2P2P/5KP1/4RP2/r5r1 w - - 2 35"},
+{id:"CP-025",t:"Checkmate",r:810,fen:"1r2k3/3b3P/p2PnQ2/p2N4/2q2p2/8/PP6/K2R2R1 w - - 0 42"},
+{id:"CP-026",t:"Back-Rank Tactics",r:810,fen:"3rbk2/1p3p2/4pPp1/1P3NP1/3p4/7R/4KP2/1R6 w - - 0 36"},
+{id:"CP-027",t:"Back-Rank Tactics",r:810,fen:"3rbk2/1p2Np2/4pPp1/1P4P1/3p4/7R/3K1P2/1R6 w - - 4 38"},
+{id:"CP-028",t:"Back-Rank Tactics",r:820,fen:"1k2r3/p1p3p1/Pp5p/1P1p1p2/3P4/2P3PP/6P1/4R1K1 w - - 0 39"},
+{id:"CP-029",t:"Checkmate",r:820,fen:"2r4k/5P2/3p1bQp/p1pP4/2B2p2/3P2P1/1P3P2/R2K4 w - - 0 30"},
+{id:"CP-030",t:"Checkmate",r:830,fen:"3r2k1/1p3ppp/p7/n4pN1/q7/1P6/2Kb1PPP/1B2R3 b - - 0 24"},
+{id:"CP-031",t:"Checkmate",r:830,fen:"4rk2/2p4Q/1p3pp1/1p1p3R/3P4/PN2P1P1/1P3R1P/6K1 w - - 2 36"},
+{id:"CP-032",t:"Back-Rank Tactics",r:840,fen:"q5k1/r4p2/1p2p1pQ/1p1pP3/1n1P3R/P1N2N2/5P1P/R4K2 w - - 0 34"},
+{id:"CP-033",t:"Back-Rank Tactics",r:850,fen:"2kr3r/1p2n3/p7/n1NpP3/2pP4/P3bbP1/R3NB2/3B1RK1 b - - 3 31"},
+{id:"CP-034",t:"Back-Rank Tactics",r:860,fen:"q5k1/r4p2/1pn1p1pQ/1p1pP3/1P1P3R/P1r2N2/4NP1P/R4K2 w - - 2 33"},
+{id:"CP-035",t:"Checkmate",r:870,fen:"r4rk1/pb3p1p/1p2pQnP/4P3/2pPp3/2PB4/PP3PP1/2R1K2R w K - 0 19"},
+{id:"CP-036",t:"Winning Material",r:1040,fen:"6k1/1p3p2/p2q2pp/3pQP2/8/P5rP/6PK/4R3 b - - 0 36"},
+{id:"CP-037",t:"Winning Material",r:1050,fen:"1qr5/3nkpbp/3Qpp2/1P6/4N3/8/1PP2PPP/3R2K1 b - - 0 22"},
+{id:"CP-038",t:"Winning Material",r:1050,fen:"2R1r3/q5pk/1p5p/1P2p3/PB2Pp2/5P1P/6P1/2R3K1 b - - 0 38"},
+{id:"CP-039",t:"Checkmate",r:1080,fen:"8/6pk/p7/8/rP4KP/8/5q2/8 b - - 0 45"},
+{id:"CP-040",t:"Back-Rank Tactics",r:1110,fen:"5bQ1/1Rpk4/8/3P2p1/7p/3PP3/7P/7K w - - 1 44"},
+{id:"CP-041",t:"Checkmate",r:1110,fen:"Q7/3R4/7p/3R4/4nkp1/1P5P/5PP1/6K1 w - - 3 40"},
+{id:"CP-042",t:"Checkmate",r:1110,fen:"5r1k/1p4pp/2p1Q3/p5P1/2P4K/5q2/8/8 b - - 4 41"},
+{id:"CP-043",t:"Checkmate",r:1120,fen:"8/1p6/4k3/p1p2p1p/PPP2Pn1/6K1/7r/8 b - - 0 43"},
+{id:"CP-044",t:"Back-Rank Tactics",r:1130,fen:"1k1r4/1p5p/1np5/2PpNp2/8/R5P1/5P2/Q5K1 w - - 0 41"},
+{id:"CP-045",t:"Back-Rank Tactics",r:1140,fen:"6k1/1R3bpp/q7/3B4/1p2P2P/5KP1/4RP2/r5r1 w - - 0 34"},
+{id:"CP-046",t:"Back-Rank Tactics",r:1140,fen:"6k1/1p5p/1p2b3/7p/5p1P/3n1PP1/5r2/2r1BBK1 b - - 4 34"},
+{id:"CP-047",t:"Forks",r:1150,fen:"2r1r3/4qp1k/2p1bnpb/2Np3p/2p5/1P2BB1P/3Q1PP1/2RR2K1 b - - 2 25"},
+{id:"CP-048",t:"Back-Rank Tactics",r:1160,fen:"1k3r2/p1p3p1/Pp2Q2p/1P1p1p2/3P4/2P3PP/6P1/4R1K1 w - - 9 38"},
+{id:"CP-049",t:"Checkmate",r:1160,fen:"3r2k1/1p3ppp/p7/n4pN1/8/8/1PKb1PPP/qB2R3 b - - 3 23"},
+{id:"CP-050",t:"Checkmate",r:1160,fen:"4r1k1/2p5/1p3ppQ/1p1p3R/3P4/PN2P1P1/1P3R1P/6K1 w - - 0 35"},
+{id:"CP-051",t:"Checkmate",r:1160,fen:"2r4k/5Pp1/3p1bQp/p1pP4/2B2p2/3P2P1/1P3P2/R2K3R w - - 0 29"},
+{id:"CP-052",t:"Back-Rank Tactics",r:1180,fen:"2kr3r/1p2n3/p7/n1NpP3/2pP1b2/P4bP1/R3N3/3BBRK1 b - - 1 30"},
+{id:"CP-053",t:"Back-Rank Tactics",r:1200,fen:"q7/r4pBk/1pn1p1p1/1p1pP3/1P1P1Q1b/P1r2N1R/4NP1P/R4K2 w - - 0 31"},
+{id:"CP-054",t:"Skewers",r:1360,fen:"6k1/pp4Pp/2r5/4P3/1P1P1p2/P5r1/6RK/7R b - - 6 37"},
+{id:"CP-055",t:"Winning Material",r:1390,fen:"6k1/pp4Pp/7r/4P3/1P1P1p2/P5r1/6R1/6KR b - - 8 38"},
+{id:"CP-056",t:"Winning Material",r:1400,fen:"3q3k/1b1n4/1p4pp/1P2p3/4P2P/3R4/5PP1/3R2K1 w - - 0 33"},
+{id:"CP-057",t:"Winning Material",r:1420,fen:"3r3k/p1q3p1/3bB1rp/1b1P4/P1Q2P2/2P5/7P/1RB1RK2 w - - 5 32"},
+{id:"CP-058",t:"Pins",r:1420,fen:"3q3r/1p3k1p/5ppP/1r1pP3/Q2p4/8/1PPB2P1/2R2bK1 w - - 0 31"},
+{id:"CP-059",t:"Winning Material",r:1430,fen:"3rr1k1/1b2bp2/1p2p3/p6Q/2PN1P2/1P1Rq3/P3BRPP/7K b - - 0 26"},
+{id:"CP-060",t:"Checkmate",r:1440,fen:"Q7/3R4/7p/5k2/4n1p1/1P5P/5PP1/3R2K1 w - - 1 39"},
+{id:"CP-061",t:"Checkmate",r:1450,fen:"4r3/6R1/4k3/3Np1p1/1B2P2p/5p2/5PPP/6K1 w - - 0 46"},
+{id:"CP-062",t:"Winning Material",r:1450,fen:"b4rk1/5pnp/1P1bp1pB/8/p2pB2q/P2Q4/5PPP/1RR3K1 w - - 3 31"},
+{id:"CP-063",t:"Checkmate",r:1460,fen:"Q3r2r/1pk1P3/p7/5KP1/4P3/4B3/PPP5/3R4 w - - 6 46"},
+{id:"CP-064",t:"Tactics",r:1480,fen:"rq2kb1r/3p1ppp/b3pn2/1N2n3/P4B2/2N5/1PP2PPP/R2QR1K1 b kq - 3 13"},
+{id:"CP-065",t:"Back-Rank Tactics",r:1480,fen:"4b1k1/1R3ppp/q7/3B1Q2/1p2P2P/5KP1/4RP2/r5r1 w - - 9 33"},
+{id:"CP-066",t:"Checkmate",r:1500,fen:"4r1k1/2p2p2/1p3pnQ/1p1p1P1R/3P4/PN2P1P1/1P3R1P/6K1 w - - 1 34"},
+{id:"CP-067",t:"Checkmate",r:1510,fen:"2r4k/5Pp1/3p1qQp/p1pP4/2B2p1b/2BP2P1/1P3P2/R2K3R w - - 4 28"},
+{id:"CP-068",t:"Tactics",r:1520,fen:"8/6kp/6q1/p2r4/4Rp2/1P3K2/P5P1/5Q2 b - - 2 43"},
+{id:"CP-069",t:"Back-Rank Tactics",r:1520,fen:"2kr3r/1p2n3/p6b/n1NpP3/2pP1P2/P4bP1/R3N2K/3BBR2 b - - 2 29"},
+{id:"CP-070",t:"Pins",r:1530,fen:"5rk1/5pp1/3R4/4PR1p/8/4r2P/3Q2PK/1q6 w - - 0 46"},
+{id:"CP-071",t:"Tactics",r:1540,fen:"6k1/pp4Pp/8/4P3/1P1P1p2/P5r1/R6K/2r4R b - - 4 36"},
+{id:"CP-072",t:"Pins",r:1550,fen:"Q7/4bpk1/4p2p/2n1P1p1/1r6/6B1/2p2PPP/5RK1 b - - 0 38"},
+{id:"CP-073",t:"Discovered Attacks",r:1580,fen:"5r2/p2b1pkp/4p2n/p2pP3/3N3q/1PP1R2P/3Q1PP1/6K1 w - - 0 26"},
+{id:"CP-074",t:"Forks",r:1590,fen:"3rr1k1/1b2bp2/1p2p3/p6Q/2PN1Pn1/1P1Rq3/P3B1PP/5R1K b - - 6 25"},
+{id:"CP-075",t:"Forks",r:1630,fen:"r2qkb1r/pp1b1ppp/2n1pn2/2p5/3P4/1QNBP3/PP2NPPP/R1B2RK1 b kq - 5 9"},
+{id:"CP-076",t:"Tactics",r:1670,fen:"r1bqk2r/pppnbppB/4p3/8/2pP4/2P1PN2/P1Q2PPP/R1B1K2R b KQkq - 0 9"},
+{id:"CP-077",t:"Checkmate",r:1780,fen:"4r3/2R5/4k3/3Np1pp/1B2P3/5p2/5PPP/6K1 w - - 2 45"},
+{id:"CP-078",t:"Checkmate",r:1810,fen:"2r5/p1q4p/k1NQ4/3p1P2/7P/P1P1B2b/P6K/1R3R2 w - - 1 32"},
+{id:"CP-079",t:"Back-Rank Tactics",r:1810,fen:"1k1r4/1p4qp/1Pp2n2/2PpNp2/8/6P1/5P1P/R4QK1 w - - 3 38"},
+{id:"CP-080",t:"Sacrifice",r:1810,fen:"3rr1k1/1b2bp2/1p2pn1Q/p7/2PN1P2/1P1Rq3/P3B1PP/5R1K b - - 4 24"},
+{id:"CP-081",t:"Checkmate",r:1820,fen:"1rq2k1r/3b4/p2PnNP1/p3Q3/2P2p2/8/PP6/K2R2R1 w - - 5 39"},
+{id:"CP-082",t:"Checkmate",r:1840,fen:"4r1k1/2p1np2/1p3p1Q/1p1p1P1r/3P3R/PN2P1P1/1P3R1P/6K1 w - - 1 33"},
+{id:"CP-083",t:"Back-Rank Tactics",r:1850,fen:"2kr3r/1p2n3/p6b/n1NpP2b/2pP1P2/P5P1/R3NB1K/3B1R2 b - - 0 28"}
 ];
 const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟\uFE0E'};
 const $=s=>document.querySelector(s);
@@ -413,7 +489,7 @@ home=function(){
 draw();
 /* ===== Accounts (Supabase) ===== */
 /* Paste your Supabase Project URL and anon (publishable) key here. Never use the service_role key. */
-const SUPA_URL='https://crokewktqbsvduakyfli.supabase.co',SUPA_KEY='sb_publishable_NaGLOOmYWZIPgRc5q1XLrQ_34KK1yup';
+const SUPA_URL='',SUPA_KEY='';
 const ACC={on:!!(SUPA_URL&&SUPA_KEY&&window.supabase),db:null,user:null,prof:null,rows:null,rank:null,load:0,stale:1,t:null};
 const accName=()=>ACC.prof?ACC.prof.username:(ACC.user&&ACC.user.user_metadata&&ACC.user.user_metadata.username)||'Player';
 function accUI(){const a=$('#acct');if(!a)return;if(!ACC.on){a.innerHTML='';return}
@@ -459,7 +535,7 @@ const pgate=()=>SIGNED()?'<div class="card mu" style="max-width:480px;margin:40p
 function gate(){return `<div class="card" style="max-width:480px;margin:40px auto;text-align:center"><h2>Sign in to play puzzles</h2><p class="mu">${ACC.on?'Puzzles and ratings are checked on our server, so you need an account to play.':'Accounts aren’t connected yet.'}</p>${ACC.on?`<button class="btn" onclick="accModal('up')">Create account</button> <button class="btn s" onclick="accModal('in')">Log in</button>`:''}</div>`}
 let SL=0;
 async function sstart(mode,theme){if(SL)return;SL=1;
- try{const x=await ACC.db.rpc('start_puzzle',{p_mode:mode==='classic'?'play':mode,p_theme:theme||null});if(x.error)throw x.error;const d=x.data;start({id:d.id,t:d.theme,r:d.rating,fen:d.fen},mode);G.att=d.attempt;G.rated=d.rated}
+ try{const x=await ACC.db.rpc('start_puzzle',{p_mode:mode,p_theme:theme||null});if(x.error)throw x.error;const d=x.data;start({id:d.id,t:d.theme,r:d.rating,fen:d.fen},mode);G.att=d.attempt;G.rated=d.rated}
  catch(e){$('#app').innerHTML='<div class="card" style="max-width:480px;margin:40px auto"><div class="msg no">'+esc(e.message||'Could not load a puzzle.')+'</div><button class="btn" onclick="G=null;draw()">Try again</button></div>'}
  SL=0}
 function sync(r){S.rating=r.rating;S.peak=r.peak;S.att=r.attempted;S.solved=r.solved;S.xp=r.xp;G.delta=r.delta;S.hist.push(S.rating);const t=S.themes[G.p.t]=S.themes[G.p.t]||{a:0,s:0};t.a++}

@@ -227,11 +227,11 @@ function matFen(f){let t=0;for(const ch of f.split(' ')[0]){const l=ch.toLowerCa
 function rvSac(P,i){const m=P.mv[i],sg=m.c==='w'?1:-1,pv=P.E[i+1].pv||[],base=matFen(P.fens[i]),n=pv.length>=4?4:pv.length>=2?2:pv.length,c=new Chess(P.fens[i+1]);
  let off=0;for(const o of c.moves({verbose:true})){if(!o.captured)continue;c.move(o);let v=sg*(matFen(c.fen())-base);for(const r of c.moves({verbose:true})){if(!r.captured)continue;c.move(r);v=Math.max(v,sg*(matFen(c.fen())-base));c.undo()}off=Math.min(off,v);c.undo()}
  for(let k=0;k<n;k++){const u=pv[k];if(!c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}))break}
- return Math.min(sg*(matFen(c.fen())-base),off>-3?0:off)}
+ return Math.min(sg*(matFen(c.fen())-base),off>-1?0:off)}
 function rvClassify(P){const n=P.mv.length,acc={w:[],b:[]},cpl={w:[],b:[]};P.cl=[];P.loss=[];P.sac=[];P.wp=[];P.cnt={w:{},b:{}};
  for(let i=0;i<n;i++){const m=P.mv[i],b=P.E[i],a=P.E[i+1],sg=m.c==='w'?1:-1,l=Math.max(0,sg*(W(b.cp)-W(a.cp)));
   let c=(m.from+m.to+m.promo)===b.best?'best':l<2?'excellent':l<5?'good':l<10?'inaccuracy':l<20?'mistake':'blunder';
-  const sc=l<5?rvSac(P,i):0;P.sac.push(sc);const wb=sg>0?W(b.cp):100-W(b.cp),wa=sg>0?W(a.cp):100-W(a.cp);P.wp.push([wb,wa]);if((c==='best'||c==='excellent'||c==='good')&&sc<=-2&&wb<=90&&wa>=40)c='brilliant';
+  const sc=l<5?rvSac(P,i):0;P.sac.push(sc);const wb=sg>0?W(b.cp):100-W(b.cp),wa=sg>0?W(a.cp):100-W(a.cp);P.wp.push([wb,wa]);if(c==='best'&&sc<=-1)c='brilliant';
   P.cl.push(c);P.loss.push(l);P.cnt[m.c][c]=(P.cnt[m.c][c]||0)+1;
   acc[m.c].push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*l)-3.1669)));cpl[m.c].push(Math.min(1000,Math.max(0,sg*(b.cp-a.cp))))}
  const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;P.acc={w:av(acc.w),b:av(acc.b)};P.acpl={w:av(cpl.w),b:av(cpl.b)}}

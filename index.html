@@ -489,7 +489,7 @@ home=function(){
 draw();
 /* ===== Accounts (Supabase) ===== */
 /* Paste your Supabase Project URL and anon (publishable) key here. Never use the service_role key. */
-const SUPA_URL='',SUPA_KEY='';
+const SUPA_URL='https://crokewktqbsvduakyfli.supabase.co',SUPA_KEY='sb_publishable_NaGLOOmYWZIPgRc5q1XLrQ_34KK1yup';
 const ACC={on:!!(SUPA_URL&&SUPA_KEY&&window.supabase),db:null,user:null,prof:null,rows:null,rank:null,load:0,stale:1,t:null};
 const accName=()=>ACC.prof?ACC.prof.username:(ACC.user&&ACC.user.user_metadata&&ACC.user.user_metadata.username)||'Player';
 function accUI(){const a=$('#acct');if(!a)return;if(!ACC.on){a.innerHTML='';return}

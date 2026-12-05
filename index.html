@@ -459,7 +459,7 @@ const pgate=()=>SIGNED()?'<div class="card mu" style="max-width:480px;margin:40p
 function gate(){return `<div class="card" style="max-width:480px;margin:40px auto;text-align:center"><h2>Sign in to play puzzles</h2><p class="mu">${ACC.on?'Puzzles and ratings are checked on our server, so you need an account to play.':'Accounts aren’t connected yet.'}</p>${ACC.on?`<button class="btn" onclick="accModal('up')">Create account</button> <button class="btn s" onclick="accModal('in')">Log in</button>`:''}</div>`}
 let SL=0;
 async function sstart(mode,theme){if(SL)return;SL=1;
- try{const x=await ACC.db.rpc('start_puzzle',{p_mode:mode,p_theme:theme||null});if(x.error)throw x.error;const d=x.data;start({id:d.id,t:d.theme,r:d.rating,fen:d.fen},mode);G.att=d.attempt;G.rated=d.rated}
+ try{const x=await ACC.db.rpc('start_puzzle',{p_mode:mode==='classic'?'play':mode,p_theme:theme||null});if(x.error)throw x.error;const d=x.data;start({id:d.id,t:d.theme,r:d.rating,fen:d.fen},mode);G.att=d.attempt;G.rated=d.rated}
  catch(e){$('#app').innerHTML='<div class="card" style="max-width:480px;margin:40px auto"><div class="msg no">'+esc(e.message||'Could not load a puzzle.')+'</div><button class="btn" onclick="G=null;draw()">Try again</button></div>'}
  SL=0}
 function sync(r){S.rating=r.rating;S.peak=r.peak;S.att=r.attempted;S.solved=r.solved;S.xp=r.xp;G.delta=r.delta;S.hist.push(S.rating);const t=S.themes[G.p.t]=S.themes[G.p.t]||{a:0,s:0};t.a++}

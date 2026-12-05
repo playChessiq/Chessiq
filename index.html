@@ -222,9 +222,16 @@ async function rvAnalyze(P){RV.v='run';RV.run=1;rvRender();
    let cp=x.t==='mate'?(x.v>0?1:-1)*(10000-Math.abs(x.v)*10):x.v;if(t==='b')cp=-cp;r={cp,best:x.pv[0],pv:x.pv,d:x.d,mate:x.t==='mate'?(t==='w'?x.v:-x.v):null}}
   E.push(r)}
  P.E=E;P.depth=RV.d;P.en=RV.en;rvClassify(P);rvSave(P);RV.cur=P;RV.i=0;RV.v='rev';RV.run=0;rvRender()}
-function rvClassify(P){const n=P.mv.length,acc={w:[],b:[]},cpl={w:[],b:[]};P.cl=[];P.loss=[];P.cnt={w:{},b:{}};
+const MV_={p:1,n:3,b:3,r:5,q:9};
+function matFen(f){let t=0;for(const ch of f.split(' ')[0]){const l=ch.toLowerCase();if(MV_[l])t+=ch===l?-MV_[l]:MV_[l]}return t}
+function rvSac(P,i){const m=P.mv[i],sg=m.c==='w'?1:-1,pv=P.E[i+1].pv||[],base=matFen(P.fens[i]),n=pv.length>=4?4:pv.length>=2?2:pv.length,c=new Chess(P.fens[i+1]);
+ let off=0;for(const o of c.moves({verbose:true})){if(!o.captured)continue;c.move(o);let v=sg*(matFen(c.fen())-base);for(const r of c.moves({verbose:true})){if(!r.captured)continue;c.move(r);v=Math.max(v,sg*(matFen(c.fen())-base));c.undo()}off=Math.min(off,v);c.undo()}
+ for(let k=0;k<n;k++){const u=pv[k];if(!c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}))break}
+ return Math.min(sg*(matFen(c.fen())-base),off>-3?0:off)}
+function rvClassify(P){const n=P.mv.length,acc={w:[],b:[]},cpl={w:[],b:[]};P.cl=[];P.loss=[];P.sac=[];P.wp=[];P.cnt={w:{},b:{}};
  for(let i=0;i<n;i++){const m=P.mv[i],b=P.E[i],a=P.E[i+1],sg=m.c==='w'?1:-1,l=Math.max(0,sg*(W(b.cp)-W(a.cp)));
-  const c=(m.from+m.to+m.promo)===b.best?'best':l<2?'excellent':l<5?'good':l<10?'inaccuracy':l<20?'mistake':'blunder';
+  let c=(m.from+m.to+m.promo)===b.best?'best':l<2?'excellent':l<5?'good':l<10?'inaccuracy':l<20?'mistake':'blunder';
+  const sc=l<5?rvSac(P,i):0;P.sac.push(sc);const wb=sg>0?W(b.cp):100-W(b.cp),wa=sg>0?W(a.cp):100-W(a.cp);P.wp.push([wb,wa]);if((c==='best'||c==='excellent')&&sc<=-2&&wb<=90&&wa>=45)c='brilliant';
   P.cl.push(c);P.loss.push(l);P.cnt[m.c][c]=(P.cnt[m.c][c]||0)+1;
   acc[m.c].push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*l)-3.1669)));cpl[m.c].push(Math.min(1000,Math.max(0,sg*(b.cp-a.cp))))}
  const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;P.acc={w:av(acc.w),b:av(acc.b)};P.acpl={w:av(cpl.w),b:av(cpl.b)}}
@@ -250,6 +257,8 @@ function rvFen(){const P=RV.cur;if(RV.pvS){const c=new Chess(RV.pvS.f);let l=nul
  const m=P.mv[RV.i-1];return{c:new Chess(P.fens[RV.i]),last:m?[m.from,m.to]:null}}
 function rvCoach(){const P=RV.cur,i=RV.i;if(!i)return 'Start position. Use ← → or click a move to step through the game.';const m=P.mv[i-1],b=P.E[i-1],a=P.E[i],c=P.cl[i-1],sg=m.c==='w'?1:-1,who=m.c==='w'?'White':'Black';
  let s=`<b>${who} played ${m.san}</b>: <span style="color:${CL[c][2]}">${CL[c][1]}</span>. Evaluation ${evs(b)} → ${evs(a)}.`;
+ if(c==='brilliant')s+=` It gives up about ${-P.sac[i-1]} points of material in the engine’s main line, yet the evaluation holds at ${evs(a)}.`;
+ if(P.sac[i-1]<0&&/best|excellent|good|brilliant/.test(c))s+=` <span class="mu">Sacrifice test: ${P.sac[i-1]} material, winning chances ${P.wp[i-1][0].toFixed(0)}% → ${P.wp[i-1][1].toFixed(0)}%.</span>`;
  if(c==='inaccuracy'||c==='mistake'||c==='blunder'){const bs=rvSan(P.fens[i-1],b.pv.slice(0,1))[0];s+=` The engine preferred <b>${bs||'another move'}</b>. This cost about ${P.loss[i-1].toFixed(1)} percentage points of winning chances.`;
   if(b.mate!=null&&b.mate!==0&&((m.c==='w'&&b.mate>0)||(m.c==='b'&&b.mate<0)))s+=` ${who} had a forced mate in ${Math.abs(b.mate)} here.`}
  if(a.best&&i<P.mv.length){const r=rvSan(P.fens[i],[a.best])[0];if(r)s+=` The engine’s top reply is <b>${r}</b>.`}
